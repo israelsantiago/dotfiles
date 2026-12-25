@@ -18,7 +18,7 @@ The files are linked from this repository into `$XDG_CONFIG_HOME/just`.
 ## Global shortcuts
 
 - `cb`, `cbr`, `ck`, `ct`, `ctr`, `cf`, `cfc`, `cl`: Rust/Cargo.
-- `gs`, `gd`, `gds`, `gl`: Git.
+- `gst`, `gd`, `gds`, `gl`: Git.
 - `jl`: list global just recipes.
 
 The Zsh integration does not override names already in use by the shell.

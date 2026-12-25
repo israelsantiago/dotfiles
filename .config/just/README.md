@@ -14,7 +14,7 @@ Examples:
 cb   # cargo build
 ct   # cargo test
 cl   # cargo clippy
-gs   # git status --short --branch
+gst  # git status --short --branch
 jl   # list global just recipes
 ```
 

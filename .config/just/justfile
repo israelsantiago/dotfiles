@@ -44,7 +44,7 @@ cl:
 
 # Show concise Git status.
 [group('git')]
-gs:
+gst:
     git status --short --branch
 
 # Show unstaged changes.
