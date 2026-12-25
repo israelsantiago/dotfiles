@@ -1,0 +1,16 @@
+#!/bin/sh
+# One generic entry point; the invoked symlink basename selects the recipe.
+set -eu
+recipe=${0##*/}
+case "$recipe" in
+  ''|*[!A-Za-z0-9_-]*|[!A-Za-z0-9]* )
+    printf 'Invalid dotfiles recipe name: %s\n' "$recipe" >&2
+    exit 2
+    ;;
+esac
+just_bin=$(command -v just 2>/dev/null || true)
+if [ -z "$just_bin" ]; then
+  printf 'just was not found in PATH. Install just 1.60.0 or later.\n' >&2
+  exit 127
+fi
+exec "$just_bin" --global-justfile "$recipe" "$@"

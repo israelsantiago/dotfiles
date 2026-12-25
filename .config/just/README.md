@@ -1,32 +1,37 @@
-# Global just shortcuts
+# Global Just command catalogue
 
-This folder is versioned in the personal `dotfiles` repository and linked to
-`$XDG_CONFIG_HOME/just` (normally `~/.config/just`).
+`justfile` is the single source of shortcut definitions. The POSIX dispatcher
+and symlinks in `~/.local/bin` expose every public recipe as a normal executable
+for Zsh, Bash, Fish, terminals, IDEs and scripts that inherit the user PATH.
 
-- `justfile`: global recipes, exposed as direct Zsh commands when names do not
-  conflict with existing shell aliases, functions, commands, builtins or
-  reserved words.
-- `zsh-integration.zsh`: generates and refreshes those aliases.
+The Zsh bootstrap only removes aliases that would shadow a managed executable;
+it does not define command aliases or duplicate the recipe catalogue.
 
-Examples:
+## Commands
 
-```zsh
-cb   # cargo build
-ct   # cargo test
-cl   # cargo clippy
-gst  # git status --short --branch
-jl   # list global just recipes
-```
+- Rust: `cb`, `cbr`, `ck`, `ct`, `ctr`, `cf`, `cfc`, `cl`.
+- Git: `gst`, `gd`, `gds`, `gl` (existing `git pull` meaning), `glog`.
+- Just: `jl`.
 
-After editing the justfile in an already-open interactive shell, run:
+`ctr` intentionally takes precedence over `/usr/bin/ctr` in the user's PATH.
+The original containerd command remains intact at `/usr/bin/ctr`.
 
-```zsh
-just_aliases_refresh
-```
+## Working directory and arguments
 
-A colliding name is deliberately not overridden. It remains available using
-`just --global-justfile RECIPE`.
+`set no-cd` keeps recipes in the directory from which they are invoked.
+The dispatcher forwards arguments to Just. A recipe must declare parameters
+before it accepts additional arguments.
 
-Project-specific commands and workflows belong in the project's own
-`justfile`, committed with that project. Never commit secrets, tokens, private
-keys, `.env` files or machine-specific paths.
+## PATH integration
+
+- Hyprland 0.57+: `.config/hypr/dotfiles-path.lua` uses `hl.env()` before
+  compositor initialization. Hyprland imports PATH into systemd/D-Bus
+  activation environments unless its systemd variable integration is disabled.
+- `environment.d/60-dotfiles-path.conf` makes `~/.local/bin` available to
+  systemd user services on future user-manager starts.
+- `.config/just/zsh-bootstrap.zsh` is compatibility cleanup only; no aliases
+  are defined there.
+
+Never commit tokens, credentials, private keys, `.env` files or machine-specific
+configuration. The full `hyprland.lua` remains machine-local; only the generic
+PATH module is versioned here.

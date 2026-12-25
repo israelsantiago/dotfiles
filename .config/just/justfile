@@ -1,6 +1,7 @@
-# Personal global command catalogue.
-# Recipes run from the directory where the command is invoked.
-# Keep project-specific workflows in each project's own justfile.
+# Personal global command catalogue. This is the only shortcut definition file.
+# Require the tested Just version and keep each recipe in the caller's directory.
+set minimum-version := "1.60.0"
+set no-cd
 
 # Build the current Rust package/workspace.
 [group('rust')]
@@ -17,7 +18,7 @@ cbr:
 ck:
     cargo check
 
-# Run the current project's tests. This is never run during installation.
+# Run the current project's tests.
 [group('rust')]
 ct:
     cargo test
@@ -57,9 +58,14 @@ gd:
 gds:
     git diff --staged
 
-# Show the latest 15 commits in compact form.
+# Preserve the existing gl meaning: git pull.
 [group('git')]
 gl:
+    git pull
+
+# Show the latest 15 commits in compact form.
+[group('git')]
+glog:
     git log --oneline --decorate -15
 
 # List global shortcuts available in this catalogue.
