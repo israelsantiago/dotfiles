@@ -1,0 +1,68 @@
+# Personal global command catalogue.
+# Recipes run from the directory where the command is invoked.
+# Keep project-specific workflows in each project's own justfile.
+
+# Build the current Rust package/workspace.
+[group('rust')]
+cb:
+    cargo build
+
+# Build the current Rust package/workspace in release mode.
+[group('rust')]
+cbr:
+    cargo build --release
+
+# Check Rust code without producing a final executable.
+[group('rust')]
+ck:
+    cargo check
+
+# Run the current project's tests. This is never run during installation.
+[group('rust')]
+ct:
+    cargo test
+
+# Run tests using Cargo's release profile.
+[group('rust')]
+ctr:
+    cargo test --release
+
+# Format all Rust workspace members (modifies source files).
+[group('rust')]
+cf:
+    cargo fmt --all
+
+# Check Rust formatting without modifying files.
+[group('rust')]
+cfc:
+    cargo fmt --all -- --check
+
+# Run Clippy with Cargo's default target selection.
+[group('rust')]
+cl:
+    cargo clippy
+
+# Show concise Git status.
+[group('git')]
+gs:
+    git status --short --branch
+
+# Show unstaged changes.
+[group('git')]
+gd:
+    git diff
+
+# Show staged changes.
+[group('git')]
+gds:
+    git diff --staged
+
+# Show the latest 15 commits in compact form.
+[group('git')]
+gl:
+    git log --oneline --decorate -15
+
+# List global shortcuts available in this catalogue.
+[group('just')]
+jl:
+    just --global-justfile --list
