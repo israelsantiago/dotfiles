@@ -41,9 +41,7 @@ just_aliases_refresh
 
 ## GitHub backup
 
-The intended remote is a **private** repository named `dotfiles`. Create and
-push it using the bootstrap launcher's `--publish` mode after installing the
-GitHub CLI and authenticating it as the repository owner.
-
+This repository is intended to be public and contains generic command shortcuts and Zsh integration.
+Review the tracked files and commit author metadata before publishing.
 Never commit credentials, tokens, SSH keys, `.env` files, browser profiles,
 project build outputs or machine-specific secrets.
