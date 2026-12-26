@@ -6,27 +6,27 @@ set no-cd
 # Build the current Rust package/workspace.
 [group('rust')]
 cb:
-    cargo build
+    rust-cargo build
 
 # Build the current Rust package/workspace in release mode.
 [group('rust')]
 cbr:
-    cargo build --release
+    rust-cargo build --release
 
 # Check Rust code without producing a final executable.
 [group('rust')]
 ck:
-    cargo check
+    rust-cargo check
 
 # Run the current project's tests.
 [group('rust')]
 ct:
-    cargo test
+    rust-cargo test
 
 # Run tests using Cargo's release profile.
 [group('rust')]
 ctr:
-    cargo test --release
+    rust-cargo test --release
 
 # Format all Rust workspace members (modifies source files).
 [group('rust')]
@@ -41,7 +41,7 @@ cfc:
 # Run Clippy with Cargo's default target selection.
 [group('rust')]
 cl:
-    cargo clippy
+    rust-cargo clippy
 
 # Show concise Git status.
 [group('git')]
