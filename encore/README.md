@@ -1,17 +1,17 @@
 # Encore — Ubuntu / Hyprland / Noctalia
 
-Pinned, accepted baseline: Encore v0.8.0, Hyprland 0.57.2, Noctalia
+Pinned, accepted baseline: Encore v0.9.1, Hyprland 0.57.2, Noctalia
 5.8.0, Wayland, Ubuntu (GDM). The Encore core owns capture, launch and
 placement, including late-window reconciliation. The Noctalia adapter only
 connects the session lifecycle to Encore; there is no production application
 allowlist. This does not change GNOME or existing shortcut definitions.
 
-Upstream: https://github.com/cgranier/encore/releases/tag/v0.8.0
+Upstream: https://github.com/cgranier/encore/releases/tag/v0.9.1
 
 * x86_64 release asset SHA-256:
-  `f75a624bfc2f6f3dc90695dda4d8de52733cc82fe5f8f583aef0833ab95eb684`
+  `1e0b886a5b77a758a4352ff16e666b9645c2c7ea95657680bc2034ac93f3bd95`
 * extracted Encore binary SHA-256:
-  `698cba7baa82238770d74ea562e1699b06b82dbe481cf41788b34c2932d82367`
+  `d5c3e9670803b07993181b6062360dc279099e2353931a8edf6722591197b36f`
 
 ## Check the accepted installed integration
 
@@ -31,16 +31,30 @@ config, or require sudo. It is not a replacement for the previous Noctalia
 config-layer conflict audit or real reboot acceptance.
 
 The two production files are byte-identical to the accepted adapter in
-suite v2.5.6. The original Encore script adaptation retains its MIT notice.
+suite v2.5.6, retained unchanged during the v2.6.0 binary-only upgrade. The original Encore script adaptation retains its MIT notice.
 The crash-loop guard in the upstream-derived script uses a stability timer;
 the timer is not used to decide when application windows are ready.
 
 ## Compatibility and evidence
 
-- 24/24 isolated regression scenarios approved, including explicitly scoped
-  simulated/preflight cases. Seven priority apps exercised.
-- Separate real reboot checkpoint proved all four requested windows,
-  geometry and spatial order before a manually opened extra Chrome.
+- v0.9.1 / suite v2.6.0: 25/25 candidate scenarios approved (including
+  the JSON negative preflight and explicitly scoped simulated/runtime cases);
+  all seven priority apps exercised in isolation. 527 offline suite tests passed.
+- Real reboot acceptance: `PASS_V091_REAL_REBOOT_NATIVE_FIDELITY`.
+  Chrome and Tern were captured at departure and restored with exact geometry,
+  workspace and order, no unexpected windows and no IPC errors. The native
+  watcher consumed the late-window transaction and corrected the transient
+  spatial inversion; final pending state absent.
+- The upgrade preserved the live session, hook/configuration bytes and
+  activation state. It retains the transactional v0.8.0 rollback locally.
+- The earlier v0.8.0 regression baseline (24 scenarios) and operational
+  four-window reboot acceptance remain historical evidence, not new
+  v0.9.1 results. Book continuation/reading position and Zed project content
+  were not exercised in this v0.9.1 reboot. The busy guard was checked without
+  an active task; active grouped-tab selection is not certified.
+- New native workspace-template scenario passed: dynamic empty target,
+  subsequent different target and background final focus. Templates remain
+  optional and separate from dynamic last-session restoration.
 - Calibre: capture the verified loader keys, preferably scoped to the
   discovered application when safe. Use the application's native continuation
   option if restoring the same book. Never copy the actual library
@@ -53,7 +67,7 @@ the timer is not used to decide when application windows are ready.
 
 ## Deployment boundary
 
-This is the first, non-mutating versioning step. Do not Stow these files
+This repository update only records the accepted binary pin and audit; it does not redeploy the adapter. Do not Stow these files
 directly over installed components. The installed manifest and local rollback
 receipts are authoritative; never regenerate them to hide a mismatch.
 
@@ -65,6 +79,6 @@ and extracted executable, test changed behaviors in isolation, and preserve
 the current snapshot, activation and rollback data. No automatic live
 upgrade or mutating installer is enabled here.
 
-Keep complete regression suite v2.5.6 and local acceptance evidence in private
+Keep complete regression suite v2.6.0 (and prior versions) and local acceptance evidence in private
 storage. Do not publish session snapshots, manifest runtime paths, personal
 profiles, environment values, activation receipts, or historical logs.

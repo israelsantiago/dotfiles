@@ -13,9 +13,9 @@ import tomllib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-PIN = "v0.8.0"
-BINARY_SHA = "698cba7baa82238770d74ea562e1699b06b82dbe481cf41788b34c2932d82367"
-PACKAGE_SHA = "f75a624bfc2f6f3dc90695dda4d8de52733cc82fe5f8f583aef0833ab95eb684"
+PIN = "v0.9.1"
+BINARY_SHA = "d5c3e9670803b07993181b6062360dc279099e2353931a8edf6722591197b36f"
+PACKAGE_SHA = "1e0b886a5b77a758a4352ff16e666b9645c2c7ea95657680bc2034ac93f3bd95"
 TARGET = "encore-hyprland-session.target"
 UNIT = "encore-watch.service"
 EVENTS = ("started", "logging_out", "rebooting", "shutting_down")
@@ -129,7 +129,7 @@ def audit():
     env=dict(shell,HOME=str(home),XDG_CONFIG_HOME=str(config),XDG_STATE_HOME=str(state))
     require("0.57.2" in run("hyprctl","-j","version",env=env),"UNVALIDATED_HYPRLAND")
     require("noctalia 5.8.0" in run("dpkg-query","-W","-f=${Package} ${Version}\n","noctalia"),"UNVALIDATED_NOCTALIA")
-    require(run(binary,"--version",env=env)=="encore 0.8.0","BINARY_VERSION_MISMATCH")
+    require(run(binary,"--version",env=env)=="encore "+PIN.removeprefix("v"),"BINARY_VERSION_MISMATCH")
     for name in (TARGET,UNIT):
         require(show(name,"FragmentPath")==str(config/"systemd/user"/name) and show(name,"ActiveState")=="active",
                 "UNIT_NOT_ACTIVE_OR_FOREIGN:"+name)
