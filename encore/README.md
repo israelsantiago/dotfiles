@@ -82,3 +82,12 @@ upgrade or mutating installer is enabled here.
 Keep complete regression suite v2.6.0 (and prior versions) and local acceptance evidence in private
 storage. Do not publish session snapshots, manifest runtime paths, personal
 profiles, environment values, activation receipts, or historical logs.
+
+## Accepted dynamic monitor policy
+
+See [the versioned monitor policy v1.1.0](monitors/README.md) for the
+approved persistent-workspace, HDMI/laptop fallback and physical hotplug
+acceptance. This optional manual patch is separate from the Encore
+adapter deployment. The subsequent real book/position acceptance is
+recorded there; it does not retroactively extend the original v0.9.1
+two-window reboot or certify internal Zed project state.
