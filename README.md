@@ -44,3 +44,7 @@ configuration never runs `cargo build`, `cargo check`, `cargo test`,
 `cargo clippy` or `cargo fmt`.
 Never commit credentials, tokens, SSH keys, `.env` files, browser profiles,
 project build outputs or machine-specific secrets.
+
+## Encore session management
+
+See [the pinned Ubuntu/Hyprland/Noctalia adapter and read-only audit](encore/README.md).
